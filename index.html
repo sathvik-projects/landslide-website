@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Landslide Monitoring & Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+            padding: 20px;
+        }
+        h1 {
+            color: darkgreen;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            width: 450px;
+            border-radius: 10px;
+        }
+        table {
+            width: 100%;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+            text-align: center;
+        }
+        #status {
+            font-size: 18px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>?? Landslide Detection & Prediction Website</h1>
+
+<div class="card">
+
+<h3>?? Previous Landslide Data</h3>
+
+<table>
+<tr><th>Location</th><th>Moisture (%)</th></tr>
+<tr><td>Wayanad (India)</td><td>68</td></tr>
+<tr><td>Uttarakhand</td><td>72</td></tr>
+<tr><td>Japan</td><td>70</td></tr>
+<tr><td>Italy</td><td>66</td></tr>
+<tr><td>Nepal</td><td>69</td></tr>
+</table>
+
+<p><b>Calculated Danger Level: 65%</b></p>
+
+<hr>
+
+<h3>? Live Soil Moisture Monitoring</h3>
+
+<p>Current Soil Moisture: <b><span id="moisture">--</span>%</b></p>
+<p>Last Updated: <span id="time">--</span></p>
+
+<div id="status">Waiting for data...</div>
+
+</div>
+
+<script>
+let dangerLevel = 65;
+
+function updateMoisture() {
+    let moisture = Math.floor(Math.random() * 30) + 50;
+    let now = new Date().toLocaleTimeString();
+
+    document.getElementById("moisture").innerText = moisture;
+    document.getElementById("time").innerText = now;
+
+    if (moisture >= dangerLevel) {
+        document.getElementById("status").innerHTML =
+            "?? HIGH RISK! Landslide may occur. ALERT ON!";
+        document.getElementById("status").style.color = "red";
+    } else {
+        document.getElementById("status").innerHTML =
+            "? SAFE CONDITION. No immediate landslide risk.";
+        document.getElementById("status").style.color = "green";
+    }
+}
+
+setInterval(updateMoisture, 3000);
+</script>
+
+</body>
+</html>
